@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Bruna 💌</title>
+<meta property="og:title" content="Tenho uma pergunta pra você 💌">
+<meta property="og:description" content="Abre aí, é importante.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rosa: #ff4d8d;
+    --rosa-escuro: #d6336c;
+    --rosa-claro: #ffe3ee;
+    --texto: #5a1a33;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: 'Quicksand', sans-serif;
+    color: var(--texto);
+    background: linear-gradient(135deg, #ffd1e1 0%, #ffb3cc 40%, #ff9ec0 70%, #f7a8d8 100%);
+    background-size: 300% 300%;
+    animation: fundo 12s ease infinite;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+    user-select: none; -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @keyframes fundo {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* coraçõezinhos flutuando no fundo */
+  .bg-heart {
+    position: fixed; bottom: -60px; pointer-events: none; z-index: 0;
+    animation: subir linear forwards; opacity: .7;
+  }
+  @keyframes subir {
+    to { transform: translateY(-115vh) rotate(var(--r)); opacity: 0; }
+  }
+
+  .card {
+    position: relative; z-index: 1;
+    width: min(440px, 100%);
+    background: rgba(255,255,255,.72);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 2px solid rgba(255,255,255,.9);
+    border-radius: 28px;
+    padding: 36px 24px 40px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(214, 51, 108, .3);
+    animation: entrar .8s cubic-bezier(.2,1.4,.4,1) both;
+  }
+  @keyframes entrar { from { transform: scale(.6) translateY(40px); opacity: 0; } }
+
+  .urso { font-size: 72px; display: inline-block; animation: balanca 2.4s ease-in-out infinite; }
+  @keyframes balanca { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+
+  h1 {
+    font-family: 'Pacifico', cursive;
+    font-weight: 400;
+    font-size: clamp(30px, 8vw, 40px);
+    line-height: 1.3;
+    color: var(--rosa-escuro);
+    margin: 12px 0 8px;
+  }
+  .sub { font-size: 15px; opacity: .75; margin-bottom: 28px; min-height: 1.4em; }
+
+  .botoes { display: flex; gap: 16px; justify-content: center; align-items: center; min-height: 64px; }
+  button {
+    font-family: inherit; font-weight: 700; font-size: 18px;
+    border: 0; border-radius: 999px; cursor: pointer;
+    padding: 14px 34px;
+    transition: transform .2s;
+  }
+  #sim {
+    background: linear-gradient(135deg, var(--rosa), var(--rosa-escuro));
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(214, 51, 108, .45);
+    animation: pulsa 1.4s ease-in-out infinite;
+    transform-origin: center;
+  }
+  #sim:hover { filter: brightness(1.08); }
+  @keyframes pulsa { 0%,100% { box-shadow: 0 8px 24px rgba(214,51,108,.45); } 50% { box-shadow: 0 8px 40px rgba(214,51,108,.8); } }
+  #nao {
+    background: #fff; color: var(--rosa-escuro);
+    border: 2px solid var(--rosa);
+    transition: left .25s cubic-bezier(.3,1.6,.5,1), top .25s cubic-bezier(.3,1.6,.5,1), transform .2s;
+    z-index: 5;
+    white-space: nowrap;
+  }
+  #nao.fugindo { position: fixed; }
+
+  /* ===== tela do SIM ===== */
+  #festa {
+    position: fixed; inset: 0; z-index: 10;
+    display: none; align-items: center; justify-content: center; flex-direction: column;
+    text-align: center; padding: 16px;
+    background: linear-gradient(90deg, #ff0018, #ffa52c, #ffff41, #008018, #0000f9, #86007d, #ff0018);
+    background-size: 400% 100%;
+    animation: arcoiris 2s linear infinite;
+  }
+  #festa.on { display: flex; }
+  @keyframes arcoiris { to { background-position: 400% 0; } }
+
+  #festa h2 {
+    font-family: 'Comic Sans MS', 'Comic Sans', 'Chalkboard SE', 'Pacifico', cursive;
+    font-size: clamp(42px, 13vw, 96px);
+    color: #fff;
+    text-shadow: 4px 4px 0 #ff00aa, 8px 8px 0 #6a00ff, -3px -3px 0 #00e1ff;
+    animation: tremedeira .12s infinite, gira 3s linear infinite;
+    line-height: 1.1;
+  }
+  #festa p {
+    margin-top: 24px;
+    font-family: 'Comic Sans MS', 'Comic Sans', cursive;
+    font-size: clamp(20px, 5.5vw, 30px);
+    font-weight: 700;
+    background: #fff; color: #ff00aa;
+    padding: 10px 20px; border-radius: 16px;
+    border: 4px dashed #ff00aa;
+    animation: pisca .5s steps(1) infinite, quica 0.6s ease-in-out infinite;
+    max-width: 92vw;
+  }
+  .gif {
+    font-size: clamp(60px, 18vw, 110px);
+    animation: gira360 1s linear infinite;
+    margin-bottom: 16px;
+    display: inline-block;
+  }
+  @keyframes tremedeira {
+    0% { transform: translate(2px, -2px) rotate(-2deg); }
+    50% { transform: translate(-3px, 2px) rotate(2deg); }
+    100% { transform: translate(1px, 3px) rotate(-1deg); }
+  }
+  @keyframes gira { 0%,100% { filter: hue-rotate(0); } 50% { filter: hue-rotate(180deg); } }
+  @keyframes gira360 { to { transform: rotate(360deg); } }
+  @keyframes pisca { 0% { color: #ff00aa; } 33% { color: #6a00ff; } 66% { color: #00a2ff; } }
+  @keyframes quica { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-14px) scale(1.06); } }
+
+  .coracao-festa {
+    position: fixed; z-index: 11; pointer-events: none;
+    will-change: transform, opacity;
+  }
+  .chuva {
+    position: fixed; top: -80px; z-index: 11; pointer-events: none;
+    animation: cair linear forwards;
+  }
+  @keyframes cair { to { transform: translateY(120vh) rotate(720deg); } }
+
+  body.treme { animation: tremetudo .1s infinite; }
+  @keyframes tremetudo {
+    0% { transform: translate(4px, 2px); } 25% { transform: translate(-4px, -3px); }
+    50% { transform: translate(3px, -4px); } 75% { transform: translate(-3px, 4px); }
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <div class="urso">🧸</div>
+  <h1>Bruna, quer namorar comigo?</h1>
+  <p class="sub" id="sub">pensa com carinho 🥺</p>
+  <div class="botoes" id="botoes">
+    <button id="sim" type="button">Sim 💖</button>
+    <button id="nao" type="button" tabindex="-1">Não</button>
+  </div>
+</div>
+
+<div id="festa">
+  <div class="gif">💞</div>
+  <h2>EU SABIAAAA</h2>
+  <p>agora é oficial, não tem volta 💍</p>
+</div>
+
+<script>
+  const nao = document.getElementById('nao');
+  const sim = document.getElementById('sim');
+  const sub = document.getElementById('sub');
+  const festa = document.getElementById('festa');
+
+  const frases = [
+    'Não', 'Tem certeza?', 'Pensa bem 🤨', 'Erro 404', 'Botão quebrado',
+    'Nem tenta', 'Tá difícil né', 'Desiste 😌', 'Clica no outro', 'Não existe',
+    'kkkkkk', 'Vai no sim', 'Impossível', '🏃‍♀️💨'
+  ];
+  const subs = [
+    'pensa com carinho 🥺', 'esse botão é tímido', 'opa, ele fugiu', 'hmm suspeito',
+    'o "sim" tá ficando maior...', 'você tá insistindo muito', 'só tem uma resposta certa',
+    'o universo quer o sim', 'tô vendo você tentando 👀'
+  ];
+  let fugas = 0;
+  let escalaSim = 1;
+  let ultimaFuga = 0;
+
+  function fugir() {
+    const agora = performance.now();
+    if (agora - ultimaFuga < 120) return;
+    ultimaFuga = agora;
+
+    const r = nao.getBoundingClientRect();
+    if (!nao.classList.contains('fugindo')) {
+      // fixa onde ele está antes de mover, pra animação sair do lugar
+      nao.style.left = r.left + 'px';
+      nao.style.top = r.top + 'px';
+      nao.classList.add('fugindo');
+      nao.offsetHeight;
+    }
+
+    fugas++;
+    nao.textContent = frases[fugas % frases.length];
+    sub.textContent = subs[Math.min(Math.floor(fugas / 2), subs.length - 1)];
+    escalaSim = Math.min(1 + fugas * 0.08, 2.2);
+    sim.style.transform = `scale(${escalaSim})`;
+
+    const w = nao.offsetWidth, h = nao.offsetHeight;
+    const margem = 16;
+    const maxX = window.innerWidth - w - margem;
+    const maxY = window.innerHeight - h - margem;
+    const simR = sim.getBoundingClientRect();
+    let x, y, tentativas = 0;
+    do {
+      x = margem + Math.random() * Math.max(maxX - margem, 0);
+      y = margem + Math.random() * Math.max(maxY - margem, 0);
+      tentativas++;
+    } while (tentativas < 40 && (
+      Math.hypot(x + w / 2 - (r.left + r.width / 2), y + h / 2 - (r.top + r.height / 2)) < 180 ||
+      (x < simR.right + 20 && x + w > simR.left - 20 && y < simR.bottom + 20 && y + h > simR.top - 20)
+    ));
+    nao.style.left = x + 'px';
+    nao.style.top = y + 'px';
+    nao.style.transform = `rotate(${(Math.random() - .5) * 30}deg)`;
+  }
+
+  // foge quando o mouse chega perto, antes mesmo de encostar
+  document.addEventListener('pointermove', (e) => {
+    if (festa.classList.contains('on')) return;
+    const r = nao.getBoundingClientRect();
+    const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
+    const dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+    if (Math.hypot(dx, dy) < 70) fugir();
+  });
+  ['mouseenter', 'pointerenter', 'pointerdown', 'touchstart', 'focus'].forEach(ev =>
+    nao.addEventListener(ev, (e) => { e.preventDefault(); fugir(); }, { passive: false })
+  );
+  nao.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); fugir(); });
+  window.addEventListener('resize', () => { if (nao.classList.contains('fugindo')) fugir(); });
+
+  // coraçõezinhos de fundo
+  const fundo = ['💗', '💕', '💖', '💘', '🌸', '✨'];
+  setInterval(() => {
+    if (festa.classList.contains('on')) return;
+    const el = document.createElement('div');
+    el.className = 'bg-heart';
+    el.textContent = fundo[Math.floor(Math.random() * fundo.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (14 + Math.random() * 22) + 'px';
+    el.style.setProperty('--r', (Math.random() * 120 - 60) + 'deg');
+    el.style.animationDuration = (6 + Math.random() * 6) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 12500);
+  }, 450);
+
+  // ===== SIM =====
+  const gay = ['🏳️‍🌈', '💖', '💗', '💓', '💞', '💕', '❤️', '🧡', '💛', '💚', '💙', '💜', '🌈', '✨', '🦄', '💋', '😍', '🥰'];
+  const rand = (a) => a[Math.floor(Math.random() * a.length)];
+
+  function explosao(cx, cy, n) {
+    for (let i = 0; i < n; i++) {
+      const el = document.createElement('div');
+      el.className = 'coracao-festa';
+      el.textContent = rand(gay);
+      el.style.left = cx + 'px';
+      el.style.top = cy + 'px';
+      el.style.fontSize = (18 + Math.random() * 40) + 'px';
+      document.body.appendChild(el);
+      const ang = Math.random() * Math.PI * 2;
+      const dist = 150 + Math.random() * Math.max(window.innerWidth, window.innerHeight) * .6;
+      const dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist;
+      el.animate([
+        { transform: 'translate(-50%,-50%) scale(.2) rotate(0deg)', opacity: 1 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.4) rotate(${Math.random() * 1080 - 540}deg)`, opacity: 0 }
+      ], { duration: 1400 + Math.random() * 1400, easing: 'cubic-bezier(.1,.8,.3,1)', fill: 'forwards' })
+        .onfinish = () => el.remove();
+    }
+  }
+
+  function chuva() {
+    const el = document.createElement('div');
+    el.className = 'chuva';
+    el.textContent = rand(gay);
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (20 + Math.random() * 40) + 'px';
+    el.style.animationDuration = (2 + Math.random() * 3) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 5200);
+  }
+
+  function bip() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const notas = [523, 659, 784, 1046, 784, 1046, 1318];
+      notas.forEach((f, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'square'; o.frequency.value = f;
+        g.gain.setValueAtTime(.08, ctx.currentTime + i * .12);
+        g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + i * .12 + .11);
+        o.connect(g).connect(ctx.destination);
+        o.start(ctx.currentTime + i * .12); o.stop(ctx.currentTime + i * .12 + .12);
+      });
+    } catch (e) {}
+  }
+
+  sim.addEventListener('click', () => {
+    const r = sim.getBoundingClientRect();
+    explosao(r.left + r.width / 2, r.top + r.height / 2, 80);
+    nao.style.display = 'none';
+    bip();
+    document.body.classList.add('treme');
+    if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 300]);
+    setTimeout(() => {
+      document.body.classList.remove('treme');
+      document.getElementById('card').style.display = 'none';
+      festa.classList.add('on');
+      document.title = 'EU SABIA 💍🏳️‍🌈';
+    }, 700);
+    setInterval(chuva, 90);
+    setInterval(() => explosao(Math.random() * innerWidth, Math.random() * innerHeight, 18), 900);
+  });
+
+  festa.addEventListener('pointerdown', (e) => explosao(e.clientX, e.clientY, 30));
+</script>
+</body>
+</html>
