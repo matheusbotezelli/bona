@@ -89,7 +89,7 @@
   #nao {
     background: #fff; color: var(--rosa-escuro);
     border: 2px solid var(--rosa);
-    transition: left .25s cubic-bezier(.3,1.6,.5,1), top .25s cubic-bezier(.3,1.6,.5,1), transform .2s;
+    transition: left .25s ease-out, top .25s ease-out, transform .2s;
     z-index: 5;
     white-space: nowrap;
   }
@@ -201,12 +201,30 @@
   let ultimaFrase = 0;
   let px = null, py = null; // canto superior esquerdo do "não"
   const RAIO = 120;   // distância do cursor em que ele começa a fugir
-  const MARGEM = 12;
+  const MARGEM = 20;
+  const GIRO = 10; // inclinação máxima do botão, em graus
+  const vw = () => document.documentElement.clientWidth;
+  const vh = () => document.documentElement.clientHeight;
+
+  // prende o botão dentro da tela, sempre
+  function prender(x, y) {
+    const w = nao.offsetWidth, h = nao.offsetHeight;
+    // folga extra pro botão inclinado não vazar pela borda
+    const sen = Math.sin(GIRO * Math.PI / 180), cos = Math.cos(GIRO * Math.PI / 180);
+    const fx = MARGEM + (w * cos + h * sen - w) / 2;
+    const fy = MARGEM + (w * sen + h * cos - h) / 2;
+    return [
+      Math.min(Math.max(x, fx), Math.max(vw() - w - fx, fx)),
+      Math.min(Math.max(y, fy), Math.max(vh() - h - fy, fy))
+    ];
+  }
 
   function soltar() {
     if (nao.classList.contains('fugindo')) return;
     const r = nao.getBoundingClientRect();
     px = r.left; py = r.top;
+    // sai de dentro do card: o backdrop-filter dele faria o "fixed" contar a partir do card
+    document.body.appendChild(nao);
     nao.style.left = px + 'px';
     nao.style.top = py + 'px';
     nao.classList.add('fugindo');
@@ -215,7 +233,7 @@
 
   function provocar(forcar) {
     const agora = performance.now();
-    if (!forcar && agora - ultimaFrase < 700) return;
+    if (agora - ultimaFrase < (forcar ? 1200 : 2000)) return;
     ultimaFrase = agora;
     fugas++;
     nao.textContent = frases[fugas % frases.length];
@@ -229,10 +247,11 @@
   }
 
   function mover(x, y, rapido) {
+    [x, y] = prender(x, y);
     px = x; py = y;
     nao.style.transition = rapido
-      ? 'left .08s linear, top .08s linear, transform .2s'
-      : 'left .3s cubic-bezier(.3,1.6,.5,1), top .3s cubic-bezier(.3,1.6,.5,1), transform .2s';
+      ? 'left .1s ease-out, top .1s ease-out, transform .3s'
+      : 'left .25s ease-out, top .25s ease-out, transform .3s';
     nao.style.left = x + 'px';
     nao.style.top = y + 'px';
   }
@@ -242,8 +261,8 @@
     soltar();
     provocar(true);
     const w = nao.offsetWidth, h = nao.offsetHeight;
-    const maxX = Math.max(innerWidth - w - MARGEM, MARGEM);
-    const maxY = Math.max(innerHeight - h - MARGEM, MARGEM);
+    const maxX = Math.max(vw() - w - MARGEM, MARGEM);
+    const maxY = Math.max(vh() - h - MARGEM, MARGEM);
     let x, y, melhor = null, melhorDist = -1;
     for (let i = 0; i < 60; i++) {
       x = MARGEM + Math.random() * (maxX - MARGEM);
@@ -254,12 +273,13 @@
       if (d > 280) break;
     }
     if (melhor) mover(melhor[0], melhor[1], false);
-    nao.style.transform = `rotate(${(Math.random() - .5) * 30}deg)`;
+    nao.style.transform = `rotate(${(Math.random() * 2 - 1) * GIRO}deg)`;
   }
 
   // empurra o botão pra longe do cursor, como se tivesse medo dele
   function fugirDe(cx, cy) {
     soltar();
+    provocar(false); // troca o texto antes de medir, senão a largura nova vaza da tela
     const w = nao.offsetWidth, h = nao.offsetHeight;
     const bx = px + w / 2, by = py + h / 2;
     let dx = bx - cx, dy = by - cy;
@@ -268,8 +288,7 @@
     const alvo = RAIO + Math.max(w, h) / 2 + 10;
     let nx = cx + dx / d * alvo - w / 2;
     let ny = cy + dy / d * alvo - h / 2;
-    nx = Math.min(Math.max(nx, MARGEM), innerWidth - w - MARGEM);
-    ny = Math.min(Math.max(ny, MARGEM), innerHeight - h - MARGEM);
+    [nx, ny] = prender(nx, ny);
 
     // encurralado na parede ou em cima do "sim": pula pra outro canto
     const ex = Math.max(nx - cx, 0, cx - (nx + w));
@@ -277,8 +296,7 @@
     if (Math.hypot(ex, ey) < RAIO * 0.6 || colideSim(nx, ny, w, h)) return teleportar(cx, cy);
 
     mover(nx, ny, true);
-    nao.style.transform = `rotate(${Math.max(-20, Math.min(20, dx / d * 20))}deg)`;
-    provocar(false);
+    nao.style.transform = `rotate(${dx / d * GIRO}deg)`;
   }
 
   document.addEventListener('pointermove', (e) => {
@@ -300,8 +318,14 @@
   );
   nao.addEventListener('focus', () => nao.blur());
   window.addEventListener('resize', () => {
-    if (nao.classList.contains('fugindo')) teleportar(innerWidth / 2, innerHeight / 2);
+    if (nao.classList.contains('fugindo')) teleportar(vw() / 2, vh() / 2);
   });
+  // rede de segurança: se por qualquer motivo sair da tela, volta
+  setInterval(() => {
+    if (!nao.classList.contains('fugindo') || festa.classList.contains('on')) return;
+    const [x, y] = prender(px, py);
+    if (x !== px || y !== py) mover(x, y, false);
+  }, 300);
 
   // coraçõezinhos de fundo
   const fundo = ['💗', '💕', '💖', '💘', '🌸', '✨'];
