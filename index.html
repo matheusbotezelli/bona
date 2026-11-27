@@ -100,19 +100,19 @@
     position: fixed; inset: 0; z-index: 10;
     display: none; align-items: center; justify-content: center; flex-direction: column;
     text-align: center; padding: 16px;
-    background: linear-gradient(90deg, #ff0018, #ffa52c, #ffff41, #008018, #0000f9, #86007d, #ff0018);
-    background-size: 400% 100%;
-    animation: arcoiris 2s linear infinite;
+    background: linear-gradient(135deg, #ffe3ee, #ffb3cc, #ff8fb3, #ffc2d6, #ffe3ee);
+    background-size: 400% 400%;
+    animation: arcoiris 6s ease infinite;
   }
   #festa.on { display: flex; }
-  @keyframes arcoiris { to { background-position: 400% 0; } }
+  @keyframes arcoiris { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 
   #festa h2 {
     font-family: 'Comic Sans MS', 'Comic Sans', 'Chalkboard SE', 'Pacifico', cursive;
     font-size: clamp(42px, 13vw, 96px);
     color: #fff;
-    text-shadow: 4px 4px 0 #ff00aa, 8px 8px 0 #6a00ff, -3px -3px 0 #00e1ff;
-    animation: tremedeira .12s infinite, gira 3s linear infinite;
+    text-shadow: 3px 3px 0 #ff4d8d, 6px 6px 0 #d6336c, 0 0 30px rgba(255,255,255,.8);
+    animation: tremedeira .15s infinite;
     line-height: 1.1;
   }
   #festa p {
@@ -120,9 +120,9 @@
     font-family: 'Comic Sans MS', 'Comic Sans', cursive;
     font-size: clamp(20px, 5.5vw, 30px);
     font-weight: 700;
-    background: #fff; color: #ff00aa;
+    background: #fff; color: #d6336c;
     padding: 10px 20px; border-radius: 16px;
-    border: 4px dashed #ff00aa;
+    border: 4px dashed #ff4d8d;
     animation: pisca .5s steps(1) infinite, quica 0.6s ease-in-out infinite;
     max-width: 92vw;
   }
@@ -137,11 +137,14 @@
     50% { transform: translate(-3px, 2px) rotate(2deg); }
     100% { transform: translate(1px, 3px) rotate(-1deg); }
   }
-  @keyframes gira { 0%,100% { filter: hue-rotate(0); } 50% { filter: hue-rotate(180deg); } }
-  @keyframes gira360 { to { transform: rotate(360deg); } }
-  @keyframes pisca { 0% { color: #ff00aa; } 33% { color: #6a00ff; } 66% { color: #00a2ff; } }
+    @keyframes gira360 { to { transform: rotate(360deg); } }
+  @keyframes pisca { 0% { color: #d6336c; } 50% { color: #ff4d8d; } }
   @keyframes quica { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-14px) scale(1.06); } }
 
+  .assinatura {
+    margin-top: 28px; font-family: 'Pacifico', cursive; font-size: clamp(20px, 6vw, 28px);
+    color: #fff; text-shadow: 2px 2px 0 #d6336c;
+  }
   .coracao-festa {
     position: fixed; z-index: 11; pointer-events: none;
     will-change: transform, opacity;
@@ -175,6 +178,7 @@
   <div class="gif">💞</div>
   <h2>EU SABIAAAA</h2>
   <p>agora é oficial, não tem volta 💍</p>
+  <div class="assinatura">com amor, Matheus 💌</div>
 </div>
 
 <script>
@@ -266,7 +270,7 @@
   }, 450);
 
   // ===== SIM =====
-  const gay = ['🏳️‍🌈', '💖', '💗', '💓', '💞', '💕', '❤️', '🧡', '💛', '💚', '💙', '💜', '🌈', '✨', '🦄', '💋', '😍', '🥰'];
+  const gay = ['💖', '💗', '💓', '💞', '💕', '❤️', '💘', '🌹', '🧸', '✨', '💋', '😍', '🥰', '😘', '🌷'];
   const rand = (a) => a[Math.floor(Math.random() * a.length)];
 
   function explosao(cx, cy, n) {
@@ -326,7 +330,7 @@
       document.body.classList.remove('treme');
       document.getElementById('card').style.display = 'none';
       festa.classList.add('on');
-      document.title = 'EU SABIA 💍🏳️‍🌈';
+      document.title = 'EU SABIA 💍💖';
     }, 700);
     setInterval(chuva, 90);
     setInterval(() => explosao(Math.random() * innerWidth, Math.random() * innerHeight, 18), 900);
