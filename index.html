@@ -198,61 +198,110 @@
     'o universo quer o sim', 'tô vendo você tentando 👀'
   ];
   let fugas = 0;
-  let escalaSim = 1;
-  let ultimaFuga = 0;
+  let ultimaFrase = 0;
+  let px = null, py = null; // canto superior esquerdo do "não"
+  const RAIO = 120;   // distância do cursor em que ele começa a fugir
+  const MARGEM = 12;
 
-  function fugir() {
-    const agora = performance.now();
-    if (agora - ultimaFuga < 120) return;
-    ultimaFuga = agora;
-
+  function soltar() {
+    if (nao.classList.contains('fugindo')) return;
     const r = nao.getBoundingClientRect();
-    if (!nao.classList.contains('fugindo')) {
-      // fixa onde ele está antes de mover, pra animação sair do lugar
-      nao.style.left = r.left + 'px';
-      nao.style.top = r.top + 'px';
-      nao.classList.add('fugindo');
-      nao.offsetHeight;
-    }
+    px = r.left; py = r.top;
+    nao.style.left = px + 'px';
+    nao.style.top = py + 'px';
+    nao.classList.add('fugindo');
+    nao.offsetHeight;
+  }
 
+  function provocar(forcar) {
+    const agora = performance.now();
+    if (!forcar && agora - ultimaFrase < 700) return;
+    ultimaFrase = agora;
     fugas++;
     nao.textContent = frases[fugas % frases.length];
     sub.textContent = subs[Math.min(Math.floor(fugas / 2), subs.length - 1)];
-    escalaSim = Math.min(1 + fugas * 0.08, 2.2);
-    sim.style.transform = `scale(${escalaSim})`;
+    sim.style.transform = `scale(${Math.min(1 + fugas * 0.06, 2)})`;
+  }
 
-    const w = nao.offsetWidth, h = nao.offsetHeight;
-    const margem = 16;
-    const maxX = window.innerWidth - w - margem;
-    const maxY = window.innerHeight - h - margem;
-    const simR = sim.getBoundingClientRect();
-    let x, y, tentativas = 0;
-    do {
-      x = margem + Math.random() * Math.max(maxX - margem, 0);
-      y = margem + Math.random() * Math.max(maxY - margem, 0);
-      tentativas++;
-    } while (tentativas < 40 && (
-      Math.hypot(x + w / 2 - (r.left + r.width / 2), y + h / 2 - (r.top + r.height / 2)) < 180 ||
-      (x < simR.right + 20 && x + w > simR.left - 20 && y < simR.bottom + 20 && y + h > simR.top - 20)
-    ));
+  function colideSim(x, y, w, h) {
+    const s = sim.getBoundingClientRect();
+    return x < s.right + 16 && x + w > s.left - 16 && y < s.bottom + 16 && y + h > s.top - 16;
+  }
+
+  function mover(x, y, rapido) {
+    px = x; py = y;
+    nao.style.transition = rapido
+      ? 'left .08s linear, top .08s linear, transform .2s'
+      : 'left .3s cubic-bezier(.3,1.6,.5,1), top .3s cubic-bezier(.3,1.6,.5,1), transform .2s';
     nao.style.left = x + 'px';
     nao.style.top = y + 'px';
+  }
+
+  // pula pra um lugar aleatório longe do cursor
+  function teleportar(cx, cy) {
+    soltar();
+    provocar(true);
+    const w = nao.offsetWidth, h = nao.offsetHeight;
+    const maxX = Math.max(innerWidth - w - MARGEM, MARGEM);
+    const maxY = Math.max(innerHeight - h - MARGEM, MARGEM);
+    let x, y, melhor = null, melhorDist = -1;
+    for (let i = 0; i < 60; i++) {
+      x = MARGEM + Math.random() * (maxX - MARGEM);
+      y = MARGEM + Math.random() * (maxY - MARGEM);
+      if (colideSim(x, y, w, h)) continue;
+      const d = Math.hypot(x + w / 2 - cx, y + h / 2 - cy);
+      if (d > melhorDist) { melhorDist = d; melhor = [x, y]; }
+      if (d > 280) break;
+    }
+    if (melhor) mover(melhor[0], melhor[1], false);
     nao.style.transform = `rotate(${(Math.random() - .5) * 30}deg)`;
   }
 
-  // foge quando o mouse chega perto, antes mesmo de encostar
+  // empurra o botão pra longe do cursor, como se tivesse medo dele
+  function fugirDe(cx, cy) {
+    soltar();
+    const w = nao.offsetWidth, h = nao.offsetHeight;
+    const bx = px + w / 2, by = py + h / 2;
+    let dx = bx - cx, dy = by - cy;
+    let d = Math.hypot(dx, dy);
+    if (d < 1) { dx = Math.random() - .5; dy = Math.random() - .5; d = Math.hypot(dx, dy); }
+    const alvo = RAIO + Math.max(w, h) / 2 + 10;
+    let nx = cx + dx / d * alvo - w / 2;
+    let ny = cy + dy / d * alvo - h / 2;
+    nx = Math.min(Math.max(nx, MARGEM), innerWidth - w - MARGEM);
+    ny = Math.min(Math.max(ny, MARGEM), innerHeight - h - MARGEM);
+
+    // encurralado na parede ou em cima do "sim": pula pra outro canto
+    const ex = Math.max(nx - cx, 0, cx - (nx + w));
+    const ey = Math.max(ny - cy, 0, cy - (ny + h));
+    if (Math.hypot(ex, ey) < RAIO * 0.6 || colideSim(nx, ny, w, h)) return teleportar(cx, cy);
+
+    mover(nx, ny, true);
+    nao.style.transform = `rotate(${Math.max(-20, Math.min(20, dx / d * 20))}deg)`;
+    provocar(false);
+  }
+
   document.addEventListener('pointermove', (e) => {
     if (festa.classList.contains('on')) return;
     const r = nao.getBoundingClientRect();
     const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
     const dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
-    if (Math.hypot(dx, dy) < 70) fugir();
+    if (Math.hypot(dx, dy) < RAIO) fugirDe(e.clientX, e.clientY);
   });
-  ['mouseenter', 'pointerenter', 'pointerdown', 'touchstart', 'focus'].forEach(ev =>
-    nao.addEventListener(ev, (e) => { e.preventDefault(); fugir(); }, { passive: false })
+
+  // se o cursor encostar (mouse muito rápido) ou for toque no celular, teleporta
+  const pegar = (e) => {
+    e.preventDefault(); e.stopPropagation();
+    const t = e.touches ? e.touches[0] : e;
+    teleportar(t.clientX ?? innerWidth / 2, t.clientY ?? innerHeight / 2);
+  };
+  ['mouseenter', 'pointerenter', 'pointerdown', 'touchstart', 'click'].forEach(ev =>
+    nao.addEventListener(ev, pegar, { passive: false })
   );
-  nao.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); fugir(); });
-  window.addEventListener('resize', () => { if (nao.classList.contains('fugindo')) fugir(); });
+  nao.addEventListener('focus', () => nao.blur());
+  window.addEventListener('resize', () => {
+    if (nao.classList.contains('fugindo')) teleportar(innerWidth / 2, innerHeight / 2);
+  });
 
   // coraçõezinhos de fundo
   const fundo = ['💗', '💕', '💖', '💘', '🌸', '✨'];
